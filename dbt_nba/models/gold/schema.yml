@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: team_features_pit
+    description: "Point-in-time team features computed strictly from games prior to game_date."
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+      - name: team_id
+        tests:
+          - not_null
+      - name: game_date
+        tests:
+          - not_null
+      - name: elo_pre_game
+        tests:
+          - not_null
+      - name: games_in_last_4_days
+        tests:
+          - not_null
+      - name: missing_impact_score
+        tests:
+          - not_null
+      - name: questionable_impact_score
+        tests:
+          - not_null
+
+  - name: matchup_features
+    description: "Game-level matchup features and tactical mismatches with zero data leakage."
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+      - name: home_team_id
+        tests:
+          - not_null
+      - name: away_team_id
+        tests:
+          - not_null
+      - name: elo_diff
+        tests:
+          - not_null

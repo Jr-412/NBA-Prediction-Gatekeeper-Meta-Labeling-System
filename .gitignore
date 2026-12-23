@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.local
+
+# dbt
+dbt_nba/target/
+dbt_nba/dbt_packages/
+dbt_nba/logs/
+
+# MLflow / Data / Artifacts
+mlruns/
+mlartifacts/
+data/
+*.db
+*.sqlite
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

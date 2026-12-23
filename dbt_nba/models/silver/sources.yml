@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: games_raw
+      - name: player_boxscores_raw
+      - name: schedule_today
+      - name: injuries_raw
+
+  - name: silver_external
+    schema: silver
+    tables:
+      - name: team_elo_history

@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_games
+    description: "Cleaned team-level NBA games with per-game advanced metrics."
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+      - name: team_id
+        tests:
+          - not_null
+      - name: game_date
+        tests:
+          - not_null
+      - name: pts
+        tests:
+          - not_null
+      - name: net_rating
+        tests:
+          - not_null
+      - name: efg_pct
+        tests:
+          - not_null
+
+  - name: stg_player_games
+    description: "Cleaned player-level box scores with minutes played and net impact."
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+      - name: player_id
+        tests:
+          - not_null
+      - name: minutes_played
+        tests:
+          - not_null
+      - name: net_impact
+        tests:
+          - not_null
+
+  - name: stg_injuries_latest
+    description: "Latest injury report snapshot per report date, team, and player."
+    columns:
+      - name: report_date
+        tests:
+          - not_null
+      - name: team_abbreviation
+        tests:
+          - not_null
+      - name: player_name
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Out", "Doubtful", "Questionable", "Probable", "Day-To-Day"]
